@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fraud_model"
+dynamic = ["version", "dependencies"]
+description = "Paquete de Machine Learning para detección de transacciones fraudulentas"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [
+    { name = "Jordán Vásquez", email = "jordan@example.com" }
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-p no:warnings -v"
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fraud_model*"]

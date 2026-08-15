@@ -1,0 +1,16 @@
+app_config:
+  dataset_file: TRX.csv
+  pipeline_save_file: model_output_v1.pkl
+
+model_configuration:
+  features:
+    - TX_ID
+    
+    - RECEIVER_ACCOUNT_ID
+    - TX_AMOUNT
+    - TIMESTAMP
+  target: SENDER_ACCOUNT_ID
+  time_features_to_generate: TIMESTAMP
+  start_date: 2026-01-01
+  test_size: 0.2
+  random_state: 42

@@ -1,0 +1,6 @@
+dataclasses
+pydantic
+pandas
+scikit-learn
+pytest
+strictyaml
