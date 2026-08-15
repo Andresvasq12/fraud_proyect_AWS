@@ -16,4 +16,4 @@ def test_find_alert_account_returns_expected_top_sender_account():
 
 	result = find_alert_account(data)
 
-	assert result == "ACC-1"
+	assert result == ["ACC-1"]

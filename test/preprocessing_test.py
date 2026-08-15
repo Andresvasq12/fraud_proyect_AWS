@@ -52,7 +52,7 @@ def test_top_outgoing_account_calculator_returns_most_frequent_account():
     calculator = TopOutgoingAccountCalculator(account_col="source_account")
     calculator.fit(data)
 
-    assert calculator.get_top_account() == "A1"
+    assert calculator.get_top_accounts() == ["A1"]
 
 
 def test_find_alert_account_returns_top_sender_account_from_pipeline():
@@ -68,7 +68,7 @@ def test_find_alert_account_returns_top_sender_account_from_pipeline():
 
     top_account = find_alert_account(data)
 
-    assert top_account == "A1"
+    assert top_account == ["A1"]
 
 
 def test_find_alert_account_raises_when_required_columns_are_missing():
