@@ -43,7 +43,7 @@ class DateOffsetTransformer(BaseEstimator, TransformerMixin):
 
 
 @dataclass
-class TopOutgoingAccountsCalculator(BaseEstimator):
+class TopOutgoingAccountCalculator(BaseEstimator):
     """
     Calcula y memoriza las 10 cuentas con mayor volumen de transacciones.
     No se usa para predecir, sino como un extractor de estado en el Pipeline.

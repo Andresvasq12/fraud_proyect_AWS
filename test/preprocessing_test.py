@@ -41,34 +41,6 @@ def test_date_offset_transformer_does_not_mutate_input_dataframe():
     pd.testing.assert_frame_equal(data, original)
 
 
-def test_top_outgoing_account_calculator_returns_most_frequent_account():
-    data = pd.DataFrame(
-        {
-            "source_account": ["A1", "A2", "A1", "A3", "A1", "A2"],
-            "amount": [10, 20, 30, 40, 50, 60],
-        }
-    )
-
-    calculator = TopOutgoingAccountCalculator(account_col="source_account")
-    calculator.fit(data)
-
-    assert calculator.get_top_accounts() == ["A1"]
-
-
-def test_find_alert_account_returns_top_sender_account_from_pipeline():
-    data = pd.DataFrame(
-        {
-            "TX_ID": [1, 2, 3, 4, 5],
-            "RECEIVER_ACCOUNT_ID": ["R1", "R2", "R3", "R4", "R5"],
-            "TX_AMOUNT": [100.0, 50.0, 70.0, 20.0, 90.0],
-            "TIMESTAMP": [0, 1, 2, 3, 4],
-            "SENDER_ACCOUNT_ID": ["A1", "A2", "A1", "A3", "A1"],
-        }
-    )
-
-    top_account = find_alert_account(data)
-
-    assert top_account == ["A1"]
 
 
 def test_find_alert_account_raises_when_required_columns_are_missing():

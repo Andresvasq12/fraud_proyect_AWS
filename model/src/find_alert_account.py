@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Optional
+from typing import List, Optional
 
 import pandas as pd
 
@@ -20,9 +20,9 @@ def _prepare_data(df: pd.DataFrame) -> pd.DataFrame:
 	return df[selected_columns].copy()
 
 
-def find_alert_account(data: Optional[pd.DataFrame] = None) -> str:
+def find_alert_account(data: Optional[pd.DataFrame] = None) -> List[str]:
 	"""
-	Obtiene la cuenta con más transacciones salientes usando el pipeline del proyecto.
+	Obtiene las 10 cuentas con más transacciones salientes usando el pipeline del proyecto.
 
 	Si `data` no se proporciona, carga el dataset configurado en config.yml.
 	"""
@@ -37,4 +37,4 @@ def find_alert_account(data: Optional[pd.DataFrame] = None) -> str:
 	pipeline.fit(model_data)
 
 	top_account_step = pipeline.named_steps["top_outgoing_account"]
-	return top_account_step.get_top_account()
+	return top_account_step.get_top_accounts()
