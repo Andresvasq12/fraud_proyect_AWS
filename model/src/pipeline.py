@@ -17,7 +17,8 @@ def build_pipeline() -> Pipeline:
             (
                 "top_outgoing_account",
                 TopOutgoingAccountCalculator(
-                    account_col=config.model_configuration.target
+                    account_col=config.model_configuration.target,
+                    top_n=config.model_configuration.top_n,
                 ),
             ),
         ]

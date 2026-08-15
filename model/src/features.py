@@ -45,12 +45,13 @@ class DateOffsetTransformer(BaseEstimator, TransformerMixin):
 @dataclass
 class TopOutgoingAccountCalculator(BaseEstimator):
     """
-    Calcula y memoriza las 10 cuentas con mayor volumen de transacciones.
-    No se usa para predecir, sino como un extractor de estado en el Pipeline.
+    Paso terminal del Pipeline que memoriza las cuentas con mayor volumen de
+    transacciones salientes. No transforma datos: solo expone estado aprendido
+    en `fit` a través de `get_top_accounts()`.
     """
     account_col: str
-    top_n: int = 10
-    
+    top_n: int
+
     # Atributo aprendido. El guion bajo indica que se aprendió de los datos.
     top_accounts_: List[str] = field(init=False, repr=False)
 
@@ -60,18 +61,13 @@ class TopOutgoingAccountCalculator(BaseEstimator):
         """
         # Calculamos y memorizamos las top N cuentas
         if not X.empty:
-            self.top_accounts_ = X[self.account_col].value_counts().head(self.top_n).index.tolist()
+            self.top_accounts_ = (
+                X[self.account_col].value_counts().head(self.top_n).index.tolist()
+            )
         else:
             self.top_accounts_ = []
-            
-        return self
 
-    def transform(self, X: pd.DataFrame) -> pd.DataFrame:
-        """
-        Si lo pones en un Pipeline intermedio, transform no debe romper el flujo.
-        Simplemente deja pasar los datos tal cual.
-        """
-        return X
+        return self
 
     def get_top_accounts(self) -> List[str]:
         """

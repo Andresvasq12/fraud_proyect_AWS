@@ -29,6 +29,7 @@ class ModelConfig(BaseModel):
     random_state: int
     start_date: str
     time_features_to_generate:str
+    top_n: int
 
 
 class Config(BaseModel):

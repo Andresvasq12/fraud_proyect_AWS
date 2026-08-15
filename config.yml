@@ -14,3 +14,4 @@ model_configuration:
   start_date: 2026-01-01
   test_size: 0.2
   random_state: 42
+  top_n: 10
